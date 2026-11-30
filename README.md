@@ -1,5 +1,7 @@
 # SkyWindow
 
+Учебный по масштабу веб-дашборд погоды и веб-камер. Сделан в октябре 2026 года (коммиты от 20.10.2026). Автор по истории коммитов — Олег ([`Oleg4311`](https://github.com/Oleg4311)), full-stack разработчик.
+
 **Развёрнутое приложение: [skywindow.onrender.com](https://skywindow.onrender.com/)**
 
 Фронтенд React и API NestJS работают вместе на одном сервисе Render.
@@ -112,3 +114,14 @@ API: `GET /api/health`, `/api/cities`, `/api/weather/:id`, `/api/cameras/:id`.
 Неизвестный город: 404; недоступная погода: 503.
 Статусы камер: `ok`, `configuration_required`, `provider_error`.
 При проблемах проверьте URL API, CORS origin, логи Render, тип ключа и квоту Windy.
+
+## Ограничения
+
+- Список городов задан в коде (в API и во фронтенде отдельно); произвольный город добавить из интерфейса нельзя.
+- Кеш ответов хранится в памяти процесса и сбрасывается при перезапуске.
+- На 01.12.2026 при проверке развёрнутого сайта `/api/weather/krakow` отвечал 503, а камеры — `ok`. В этом случае прогноз должен загружаться запасным путём из браузера (покрыто тестом; в браузере на сайте при этой проверке не открывалось).
+- Автотесты подменяют Open-Meteo и Windy; компоненты интерфейса и браузерные сценарии ими не покрыты.
+
+## English
+
+Weather and webcam dashboard for 19 cities (October 2026): React + TypeScript + Vite front end and a NestJS API, deployed together on [Render](https://skywindow.onrender.com/) (the free instance may take a while to wake up). Run `npm ci`, copy `apps/api/.env.example` to `apps/api/.env`, then `npm run dev`; cameras need a Windy Webcams API key. Cities are hard-coded, the cache is in memory, tests stub the external services.
